@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==== Font: ITC Garamond Std Book Italic ==== */
+@font-face {
+  font-family: "ITC Garamond Std";
+  src:
+    url("/fonts/ITCGaramondStd-BookItalic.woff2") format("woff2"),
+    url("/fonts/ITC Garamond Std Book Italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --font-garamond-italic: "ITC Garamond Std", ui-serif, Georgia, serif;
+}
+
+/* Apply background Gradient Blinds to the whole page */
+html, body {
+  height: 100%;
+}
+body {
+  @apply bg-base-bg text-base-fg;
+  background-attachment: fixed;
+  background-image:
+    /* blinds mask */
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.35) 0px,
+      rgba(0,0,0,0.35) 1px,
+      rgba(0,0,0,0) 1px,
+      rgba(0,0,0,0) 12px
+    ),
+    /* gradient behind */
+    radial-gradient(1200px 600px at 10% -10%, #6ee7ff 0%, transparent 60%),
+    radial-gradient(1000px 500px at 90% -20%, #c084fc 0%, transparent 60%),
+    radial-gradient(900px 450px at 50% 120%, #22d3ee 0%, transparent 60%),
+    linear-gradient(120deg, #0a0a0f 0%, #0b0b16 50%, #0b0b0f 100%);
+  background-blend-mode: screen, normal, normal, normal, normal;
+}
+
+/* Title styles use Garamond Italic */
+h1, h2, h3, .heading {
+  font-family: var(--font-garamond-italic);
+  font-style: italic;
+  letter-spacing: .2px;
+}
+
+/* Smooth scrolling for nicer entrance */
+html {
+  scroll-behavior: smooth;
+}
